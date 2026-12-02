@@ -10,9 +10,8 @@ pub fn main() !void {
 
     const a1 = try @"02".part1(allocator);
     defer allocator.free(a1);
-    // const a2 = try @"02".part2(allocator);
-    // defer allocator.free(a2);
+    const a2 = try @"02".part2(allocator);
+    defer allocator.free(a2);
 
-    std.debug.print("{s}\n", .{a1});
-    // std.debug.print("{s}\n{s}\n", .{ a1, a2 });
+    std.debug.print("{s}\n{s}\n", .{ a1, a2 });
 }
