@@ -8,7 +8,7 @@ fn compareIdsByLeastCommon(map: std.StringHashMap(u32), a: []const u8, b: []cons
     return map.get(a).? < map.get(b).?;
 }
 
-pub fn part01(allocator: std.mem.Allocator) ![]const u8 {
+pub fn part1(allocator: std.mem.Allocator) ![]const u8 {
     var map = std.StringHashMap(u32).init(allocator);
     defer map.deinit();
 
@@ -42,7 +42,7 @@ pub fn part01(allocator: std.mem.Allocator) ![]const u8 {
     return std.fmt.allocPrint(allocator, "{d}", .{a * b * c});
 }
 
-pub fn part02(allocator: std.mem.Allocator) ![]const u8 {
+pub fn part2(allocator: std.mem.Allocator) ![]const u8 {
     var map = std.StringHashMap(u32).init(allocator);
     defer map.deinit();
 
