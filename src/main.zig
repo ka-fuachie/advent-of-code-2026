@@ -2,16 +2,16 @@ const std = @import("std");
 
 const @"01" = @import("./solutions/01.zig");
 const @"02" = @import("./solutions/02.zig");
+const @"03" = @import("./solutions/03.zig");
 
-pub fn main() !void {
-    var gpa = std.heap.SafeAllocator.init(std.heap.page_allocator, .{});
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
+pub fn main(init: std.process.Init) !void {
+    const allocator = init.gpa;
 
-    const a1 = try @"02".part1(allocator);
+    const a1 = try @"03".part1(allocator);
     defer allocator.free(a1);
-    const a2 = try @"02".part2(allocator);
-    defer allocator.free(a2);
+    // const a2 = try @"02".part2(allocator);
+    // defer allocator.free(a2);
 
-    std.debug.print("{s}\n{s}\n", .{ a1, a2 });
+    std.debug.print("{s}\n", .{a1});
+    // std.debug.print("{s}\n{s}\n", .{ a1, a2 });
 }
