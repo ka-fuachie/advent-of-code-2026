@@ -7,11 +7,11 @@ const @"03" = @import("./solutions/03.zig");
 pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
 
-    const a1 = try @"03".part1(allocator);
-    defer allocator.free(a1);
-    // const a2 = try @"02".part2(allocator);
-    // defer allocator.free(a2);
+    // const a1 = try @"03".part1(allocator);
+    // defer allocator.free(a1);
+    const a2 = try @"03".part2(allocator);
+    defer allocator.free(a2);
 
-    std.debug.print("{s}\n", .{a1});
+    std.debug.print("{s}\n", .{a2});
     // std.debug.print("{s}\n{s}\n", .{ a1, a2 });
 }
