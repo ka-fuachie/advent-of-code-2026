@@ -3,11 +3,12 @@ const std = @import("std");
 const @"01" = @import("./solutions/01.zig");
 const @"02" = @import("./solutions/02.zig");
 const @"03" = @import("./solutions/03.zig");
+const @"04" = @import("./solutions/04.zig");
 
 pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
 
-    const a1 = try @"03".part1(allocator);
+    const a1 = try @"04".part1(allocator);
     defer allocator.free(a1);
     // const a2 = try @"02".part2(allocator);
     // defer allocator.free(a2);
