@@ -6,13 +6,14 @@ const @"03" = @import("./solutions/03.zig");
 const @"04" = @import("./solutions/04.zig");
 const @"05" = @import("./solutions/05.zig");
 const @"06" = @import("./solutions/06.zig");
+const @"07" = @import("./solutions/07.zig");
 
 pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
 
-    const a1 = try @"06".part1(allocator);
+    const a1 = try @"07".part1(allocator);
     defer allocator.free(a1);
-    // const a2 = try @"06".part2(allocator);
+    // const a2 = try @"07".part2(allocator);
     // defer allocator.free(a2);
 
     std.debug.print("{s}\n", .{a1});
