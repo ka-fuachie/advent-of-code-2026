@@ -8,13 +8,14 @@ const @"05" = @import("solutions/05.zig");
 const @"06" = @import("solutions/06.zig");
 const @"07" = @import("solutions/07.zig");
 const @"08" = @import("solutions/08.zig");
+const @"09" = @import("solutions/09.zig");
 
 pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
 
-    const a1 = try @"08".part1(allocator);
+    const a1 = try @"09".part1(allocator);
     defer allocator.free(a1);
-    // const a2 = try @"08".part2(allocator);
+    // const a2 = try @"09".part2(allocator);
     // defer allocator.free(a2);
 
     std.debug.print("{s}\n", .{a1});
