@@ -13,11 +13,11 @@ const @"09" = @import("solutions/09.zig");
 pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
 
-    const a1 = try @"09".part1(allocator);
-    defer allocator.free(a1);
-    // const a2 = try @"09".part2(allocator);
-    // defer allocator.free(a2);
+    // const a1 = try @"09".part1(allocator);
+    // defer allocator.free(a1);
+    const a2 = try @"09".part2(allocator);
+    defer allocator.free(a2);
 
-    std.debug.print("{s}\n", .{a1});
+    std.debug.print("{s}\n", .{a2});
     // std.debug.print("{s}\n{s}\n", .{ a1, a2 });
 }
