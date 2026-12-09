@@ -108,7 +108,7 @@ const Board = struct {
         return if (target_i) |j| self.data.items[j] else null;
     }
 
-    pub fn deduceTraces(self: *Self) void {
+    pub fn repairPartially(self: *Self) void {
         var check: bool = true;
         while (check) {
             check = false;
@@ -171,6 +171,10 @@ const Board = struct {
         }
     }
 
+    pub fn repairFully(self: *Self) void {
+        _ = self; // autofix
+    }
+
     fn getPositionFactor(self: *Self, i: usize) usize {
         return 1 + (i / self.cols) + 1000 * (i % self.cols);
     }
@@ -226,15 +230,42 @@ pub fn part1(allocator: std.mem.Allocator) ![]const u8 {
     var board: Board = try .init(allocator, input);
     defer board.deinit();
 
-    board.deduceTraces();
+    board.repairPartially();
 
     return std.fmt.allocPrint(allocator, "{d}", .{board.getTotalPrintTime()});
 }
 
 pub fn part2(allocator: std.mem.Allocator) ![]const u8 {
-    const input = @embedFile("../data/09.txt");
+    // const input = @embedFile("../data/09.txt");
+    const input =
+        \\...#..
+        \\......
+        \\F...F.
+        \\L..7..
+        \\......
+        \\...#..
+        \\
+    ;
+    // const input =
+    //     \\..........
+    //     \\.|.F..|...
+    //     \\..|....-..
+    //     \\...L.F-..J
+    //     \\L...#...-.
+    //     \\.....-...|
+    //     \\..7#L..|..
+    //     \\|.........
+    //     \\..||..-.-.
+    //     \\..........
+    //     \\
+    // ;
 
-    _ = input;
+    var board: Board = try .init(allocator, input);
+    defer board.deinit();
 
-    return std.fmt.allocPrint(allocator, "{d}", .{0});
+    board.repairPartially();
+    board.repairFully();
+    board.debugPrint();
+
+    return std.fmt.allocPrint(allocator, "{d}", .{board.getTotalPrintTime()});
 }
